@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Além da Média · IA para Arquitetura e Interiores</title>
+<meta name="description" content="Proposta de produto digital com Jeferson Branco. A máquina gera imagens. Quem projeta histórias é você.">
+<meta name="theme-color" content="#7a1c1d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@1,400;1,500&display=swap">
+<style>
+:root{
+  --red:#7a1c1d; --red-2:#8f2526; --red-ink:#5e1415;
+  --bone:#e7e2da; --bone-2:#efebe5; --sand:#dcd4c7; --sand-2:#d3cabb;
+  --ink:#171515; --tx:#2a2624; --mut:#6f6862; --line:rgba(23,21,21,.14);
+  --display:"Anton",Impact,sans-serif; --sans:"Inter",system-ui,sans-serif; --serif:"Lora",Georgia,serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --wrap:1240px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;background:var(--bone)}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--bone);color:var(--tx);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+strong,b{font-weight:600;color:var(--ink)}
+::selection{background:var(--red);color:var(--bone)}
+.wrap{width:min(var(--wrap),100% - 48px);margin-inline:auto}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.06;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* type */
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--red)}
+.h2{font-family:var(--display);font-weight:400;text-transform:uppercase;color:var(--red);font-size:clamp(46px,7vw,104px);line-height:.92;letter-spacing:-.005em;margin-top:30px}
+.h2 small{font-size:.38em;color:var(--mut);letter-spacing:.02em;margin-left:.3em}
+.lead{font-size:clamp(19px,2vw,25px);line-height:1.45;color:var(--ink);max-width:780px;margin-top:28px;font-weight:400}
+.quote{font-family:var(--serif);font-style:italic;color:var(--red);font-size:clamp(26px,3.3vw,46px);line-height:1.2}
+section{position:relative}
+.sec{padding:clamp(96px,13vw,180px) 0}
+.sec-head{display:grid;grid-template-columns:1fr;gap:0;margin-bottom:clamp(48px,6vw,80px)}
+
+/* progress + nav */
+.progress{position:fixed;top:0;left:0;height:2px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:70}
+.nav{position:fixed;inset:0 0 auto 0;z-index:60;transition:background .5s var(--ease),box-shadow .5s var(--ease)}
+.nav.solid{background:rgba(231,226,218,.82);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 1px 0 var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:74px;gap:28px;transition:height .5s var(--ease)}
+.nav.solid .wrap{height:60px}
+.brand{font-family:var(--display);font-size:21px;letter-spacing:.02em;color:var(--red);line-height:1;white-space:nowrap}
+.nav ul{display:flex;gap:24px;list-style:none}
+.nav ul a{position:relative;display:block;padding:6px 0;font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--tx);white-space:nowrap}
+.nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+.nav ul a:hover::after,.nav ul a.on::after{transform:scaleX(1)}
+.burger{display:none;background:none;border:0;width:42px;height:42px;cursor:pointer;position:relative;color:var(--ink)}
+.burger i{position:absolute;left:10px;right:10px;height:2px;background:currentColor;transition:transform .4s var(--ease),top .4s var(--ease)}
+.burger i:first-child{top:15px}.burger i:last-child{top:25px}
+.menu-open .burger i:first-child{top:20px;transform:rotate(45deg)}
+.menu-open .burger i:last-child{top:20px;transform:rotate(-45deg)}
+.drawer{position:fixed;inset:0;z-index:55;background:var(--red);display:flex;align-items:center;opacity:0;pointer-events:none;transition:opacity .5s var(--ease);overflow:auto}
+.menu-open .drawer{opacity:1;pointer-events:auto}
+.menu-open .burger{color:var(--bone)}
+.menu-open .brand{color:var(--bone)}
+.drawer ol{list-style:none;width:min(560px,100% - 48px);margin:96px auto 40px}
+.drawer a{display:flex;gap:18px;align-items:baseline;padding:10px 0;border-bottom:1px solid rgba(231,226,218,.2);font-family:var(--display);font-size:clamp(30px,8vw,44px);text-transform:uppercase;color:var(--bone);line-height:1.05}
+.drawer a span{font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.1em;color:rgba(231,226,218,.6);width:26px}
+@media(max-width:1100px){.nav ul{display:none}.burger{display:block}}
+
+/* HERO */
+.hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);align-items:end;overflow:hidden;background:var(--bone)}
+.hero-photo{position:relative;height:100svh;min-height:640px}
+.hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 30%;mix-blend-mode:multiply;filter:brightness(1.17) contrast(1.06) grayscale(.15);
+  -webkit-mask-image:linear-gradient(to right,#000 72%,transparent),linear-gradient(to top,transparent,#000 14%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,#000 72%,transparent),linear-gradient(to top,transparent,#000 14%);mask-composite:intersect}
+.hero-copy{position:relative;z-index:2;padding:0 clamp(24px,5vw,80px) clamp(56px,9vh,110px) 0;align-self:center}
+.hero-copy .eyebrow{display:block;margin-bottom:22px}
+.hero h1{font-family:var(--display);font-weight:400;color:var(--red);text-transform:uppercase;font-size:clamp(84px,13.4vw,232px);line-height:.84;letter-spacing:-.01em;margin-left:-.04em}
+.hero h1 .ln{display:block;overflow:hidden;padding-top:.12em;margin-top:-.12em}
+.hero h1 .ln span{display:block}
+.hero .sub{font-size:clamp(20px,2.2vw,30px);font-weight:300;color:var(--ink);margin-top:26px}
+.hero .meta{margin-top:34px;display:flex;align-items:center;gap:16px;font-size:13px;letter-spacing:.14em;color:var(--mut)}
+.hero .meta i{width:48px;height:1px;background:var(--red);display:block}
+.hero .tick{position:absolute;right:clamp(24px,4vw,56px);bottom:32px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--mut);display:flex;align-items:center;gap:12px;z-index:2}
+.hero .tick b{display:block;width:1px;height:44px;background:var(--line);position:relative;overflow:hidden}
+.hero .tick b::after{content:"";position:absolute;left:0;top:-50%;width:1px;height:50%;background:var(--red);animation:drop 2.2s var(--ease) infinite}
+@keyframes drop{to{top:110%}}
+
+/* marquee */
+.marquee{background:var(--red);color:var(--bone);overflow:hidden;padding:22px 0;white-space:nowrap}
+.marquee .track{display:inline-flex;animation:mq 38s linear infinite}
+.marquee span{font-family:var(--display);font-size:clamp(26px,3.4vw,46px);text-transform:uppercase;padding-right:.9em;letter-spacing:.01em}
+.marquee span:nth-child(even){color:var(--ink)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* IDEIA */
+.strip{position:relative;height:min(78vh,760px);overflow:hidden;margin-top:clamp(56px,7vw,96px);background:var(--bone)}
+.strip img{position:absolute;left:-6%;top:0;width:112%;max-width:none;height:100%;object-fit:cover;object-position:50% 40%;mix-blend-mode:multiply}
+.strip .tag{position:absolute;z-index:2;font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;padding:9px 14px;background:var(--bone);color:var(--ink)}
+.strip .tag.a{left:clamp(16px,4vw,56px);top:clamp(16px,4vw,48px)}
+.strip .tag.b{right:clamp(16px,4vw,56px);bottom:clamp(16px,4vw,48px);background:var(--red);color:var(--bone)}
+.ideia-quote{margin-top:clamp(48px,6vw,80px);max-width:960px}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,28px);margin-top:clamp(56px,7vw,96px)}
+.card{background:var(--sand);border-top:3px solid var(--red);padding:clamp(26px,2.6vw,38px);transition:transform .6s var(--ease),background .5s}
+.card:hover{transform:translateY(-6px);background:var(--sand-2)}
+.card h3{font-size:20px;font-weight:700;color:var(--ink);line-height:1.25;letter-spacing:-.01em}
+.card p{margin-top:12px;font-size:16px;color:var(--tx)}
+.card .k{font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--red);margin-bottom:12px;display:block}
+.trio .num{font-family:var(--display);font-size:64px;line-height:1;color:var(--red);opacity:.22;float:right;margin:-8px -4px 0 0}
+
+/* OFERTA */
+.oferta{background:var(--ink);color:var(--bone)}
+.oferta .h2{color:var(--bone)}
+.oferta .eyebrow{color:#d06a6b}
+.oferta .lead{color:var(--bone)}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border-top:1px solid rgba(231,226,218,.18)}
+.step{position:relative;padding:36px 28px 44px 0;border-right:1px solid rgba(231,226,218,.12);min-height:340px;display:flex;flex-direction:column}
+.step+.step{padding-left:28px}
+.step:last-child{border-right:0}
+.step .n{font-family:var(--display);font-size:clamp(72px,7vw,112px);line-height:.9;color:var(--red-2);transition:color .5s}
+.step:first-child .n{color:var(--bone)}
+.step h3{font-size:23px;font-weight:700;color:var(--bone);margin-top:22px;letter-spacing:-.01em}
+.step .w{font-size:14px;font-weight:600;color:#d06a6b;margin-top:6px}
+.step p{margin-top:auto;padding-top:28px;font-size:15px;color:rgba(231,226,218,.72)}
+.step::before{content:"";position:absolute;top:-1px;left:0;right:0;height:3px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease)}
+.step+.step::before{left:28px}
+.step:hover::before,.step.lit::before{transform:scaleX(1)}
+.step:hover .n{color:var(--bone)}
+
+/* NUMEROS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.stat{border-left:3px solid var(--red);padding-left:22px}
+.stat b{display:block;font-family:var(--display);font-weight:400;color:var(--red);font-size:clamp(76px,9vw,148px);line-height:.88;letter-spacing:-.01em}
+.stat span{display:block;margin-top:12px;font-size:18px;color:var(--ink)}
+.journey-t{font-size:13px;font-weight:700;letter-spacing:.22em;color:var(--ink);margin:clamp(72px,8vw,112px) 0 22px}
+.journey{display:grid;grid-template-columns:repeat(6,1fr);gap:0;counter-reset:j}
+.jx{position:relative;background:var(--ink);color:var(--bone);padding:26px 18px;text-align:center;margin-right:28px;transition:background .5s var(--ease)}
+.jx:last-child{margin-right:0}
+.jx::after{content:"→";position:absolute;right:-22px;top:50%;transform:translateY(-50%);color:var(--red);font-size:17px}
+.jx:last-child::after{display:none}
+.jx b{display:block;font-size:20px;font-weight:700;color:var(--bone)}
+.jx small{display:block;font-size:13px;color:rgba(231,226,218,.6);margin-top:4px}
+.jx:hover,.jx.on{background:var(--red)}
+.note{margin-top:36px;max-width:840px;color:var(--tx);font-size:17px}
+
+/* GRADE */
+.grade{background:var(--bone-2)}
+.grade-grid{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(40px,6vw,96px);align-items:start}
+.pin{position:sticky;top:96px}
+.pin .frame{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--bone-2)}
+.pin img{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;filter:brightness(1.04)}
+.pin .frame::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px var(--line);pointer-events:none}
+.pin figcaption{display:flex;gap:14px;margin-top:18px;font-size:14px;color:var(--mut);line-height:1.45}
+.pin figcaption b{color:var(--red);font-weight:700}
+.pin .cur{margin-top:28px;display:flex;align-items:baseline;gap:14px}
+.pin .cur em{font-style:normal;font-family:var(--display);font-size:68px;line-height:1;color:var(--red)}
+.pin .cur span{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--mut)}
+.mod{border-top:3px solid var(--red);padding:30px 0 46px}
+.mod .mk{font-size:12px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--red)}
+.mod h3{font-family:var(--display);font-weight:400;text-transform:uppercase;color:var(--ink);font-size:clamp(34px,3.6vw,52px);line-height:.98;margin-top:10px}
+.mod .d{color:var(--mut);font-size:16.5px;margin-top:12px;max-width:560px}
+.mod ol{list-style:none;margin-top:24px}
+.mod li{display:grid;grid-template-columns:52px 1fr;gap:6px;padding:14px 0;border-bottom:1px solid var(--line);font-size:17px;color:var(--ink);line-height:1.4;transition:padding .45s var(--ease),color .3s}
+.mod li b{color:var(--red);font-weight:700}
+.mod li:hover{padding-left:10px}
+
+/* BONUS */
+.bonus4{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,1.6vw,22px)}
+.bonus4 .card{min-height:300px}
+.b48{margin-top:clamp(14px,1.6vw,22px);background:var(--red);color:var(--bone);padding:clamp(32px,4vw,56px);display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,4vw,64px);align-items:center;position:relative;overflow:hidden}
+.b48 .h{font-family:var(--display);font-size:clamp(90px,12vw,190px);line-height:.8;color:var(--bone);opacity:.95}
+.b48 .k{font-size:12px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:rgba(231,226,218,.75)}
+.b48 h3{font-size:clamp(24px,2.6vw,34px);font-weight:700;color:var(--bone);margin-top:10px;letter-spacing:-.015em}
+.b48 p{margin-top:14px;color:rgba(231,226,218,.9);max-width:760px}
+
+/* BUMPS / UPSELL */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2vw,28px)}
+.big{padding:clamp(30px,3.4vw,48px);display:flex;flex-direction:column}
+.big h3{font-size:clamp(26px,2.6vw,34px);letter-spacing:-.02em}
+.big p{font-size:17.5px}
+.big .why{margin-top:auto;padding-top:22px;border-top:1px solid rgba(23,21,21,.18);font-size:15.5px;margin-top:26px}
+.dark{background:var(--ink);color:var(--bone);border-top:3px solid var(--red)}
+.dark h3,.dark b{color:var(--bone)}
+.dark p{color:rgba(231,226,218,.85)}
+.dark .k{color:rgba(231,226,218,.8)}
+.dark .why{border-color:rgba(231,226,218,.2)}
+.price-hint{display:inline-flex;align-items:center;gap:10px;margin-top:28px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.price-hint::before{content:"";width:28px;height:2px;background:var(--red)}
+
+/* PRODUTO 2 */
+.p2{background:var(--sand)}
+.p2 .card{background:var(--bone);min-height:260px}
+.p2 .card:hover{background:var(--bone-2)}
+.p2 .after{margin-top:32px;font-size:16.5px;color:var(--tx)}
+
+/* RESUMO */
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{background:var(--ink);color:var(--bone);text-align:left;font-size:11.5px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;padding:18px 22px}
+.tbl td{padding:18px 22px;border-bottom:1px solid var(--line);font-size:17px;color:var(--ink);vertical-align:top}
+.tbl td:nth-child(2){color:var(--red);font-weight:700;white-space:nowrap}
+.tbl tr{transition:background .35s}
+.tbl tbody tr:hover{background:var(--sand)}
+.warn{margin-top:40px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:start;max-width:980px}
+.warn i{font-style:normal;font-family:var(--display);color:var(--bone);background:var(--red);width:48px;height:48px;display:grid;place-items:center;font-size:28px}
+.warn p{font-size:18px;color:var(--ink)}
+
+/* ANTES DE GRAVAR */
+.trio3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,28px)}
+.trio3 .card{min-height:380px}
+.trio3 ul{list-style:none;margin-top:18px}
+.trio3 li{padding:12px 0;border-bottom:1px solid rgba(23,21,21,.16);font-size:16.5px;color:var(--ink)}
+.trio3 .card>p{margin-top:12px}
+
+/* CLOSE */
+.close{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:100svh;background:var(--red)}
+.close .ph{position:relative;background:var(--bone);overflow:hidden}
+.close .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%;mix-blend-mode:multiply;filter:brightness(1.08) contrast(1.03)}
+.close .tx{display:flex;flex-direction:column;justify-content:center;padding:clamp(48px,7vw,110px)}
+.close h2{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(48px,5.6vw,96px);line-height:1.1;color:var(--bone)}
+.close h2 span{display:block;color:var(--ink);margin-top:.12em}
+.close .sig{margin-top:48px;display:flex;align-items:center;gap:16px;font-size:13px;letter-spacing:.16em;color:rgba(231,226,218,.75)}
+.close .sig i{width:48px;height:1px;background:var(--bone)}
+footer{background:var(--ink);color:rgba(231,226,218,.55);font-size:11px;letter-spacing:.24em;text-transform:uppercase;padding:26px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* reveal (only with JS) */
+.js .rv{opacity:0;transform:translateY(34px)}
+.js .hero h1 .ln span{transform:translateY(105%)}
+
+/* RESPONSIVE */
+@media(max-width:1100px){
+  .steps{grid-template-columns:1fr 1fr}
+  .step,.step+.step{padding:30px 24px 36px 0;border-right:0;border-bottom:1px solid rgba(231,226,218,.12);min-height:0}
+  .step:nth-child(even){padding-left:24px;border-left:1px solid rgba(231,226,218,.12)}
+  .step+.step::before{left:0}
+  .bonus4{grid-template-columns:1fr 1fr}
+  .journey{grid-template-columns:repeat(3,1fr);row-gap:16px}
+  .jx:nth-child(3){margin-right:0}.jx:nth-child(3)::after{display:none}
+}
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;align-items:start}
+  .hero-photo{height:62svh;min-height:420px;order:2;margin-top:-40px}
+  .hero-photo img{object-position:35% 25%;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 22%,#000 80%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 22%,#000 80%,transparent)}
+  .hero-copy{padding:120px 24px 0;order:1}
+  .hero .tick{display:none}
+  .trio,.trio3,.duo{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr;row-gap:44px}
+  .grade-grid{grid-template-columns:1fr}
+  .pin{position:relative;top:0}
+  .pin .frame{aspect-ratio:4/3}
+  .pin .cur{display:none}
+  .b48{grid-template-columns:1fr}
+  .close{grid-template-columns:1fr}
+  .close .ph{min-height:70svh}
+  .strip{height:52vh}
+  .strip img{left:-30%;width:160%;object-position:50% 38%}
+  .tbl thead{display:none}
+  .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
+  .tbl tr{padding:18px 0;border-bottom:1px solid var(--line)}
+  .tbl td{border:0;padding:3px 0}
+  .tbl td:first-child{font-weight:700;font-size:18px}
+  .tbl td:nth-child(2){font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+}
+@media(max-width:600px){
+  body{font-size:16px}
+  .steps{grid-template-columns:1fr}
+  .step:nth-child(even){padding-left:0;border-left:0}
+  .bonus4{grid-template-columns:1fr}
+  .bonus4 .card,.trio3 .card{min-height:0}
+  .journey{grid-template-columns:1fr 1fr}
+  .jx{margin-right:0}
+  .jx::after{display:none}
+  .journey{gap:10px}
+  .stat b{font-size:72px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}.js .hero h1 .ln span{transform:none}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">ALÉM DA MÉDIA</a>
+    <ul>
+      <li><a href="#ideia">A ideia</a></li>
+      <li><a href="#oferta">Oferta</a></li>
+      <li><a href="#curso">O curso</a></li>
+      <li><a href="#grade">Grade</a></li>
+      <li><a href="#bonus">Bônus</a></li>
+      <li><a href="#bumps">Bumps</a></li>
+      <li><a href="#upsell">Upsell</a></li>
+      <li><a href="#produto2">Produto 2</a></li>
+      <li><a href="#resumo">Resumo</a></li>
+      <li><a href="#gravar">Antes de gravar</a></li>
+    </ul>
+    <button class="burger" id="burger" aria-label="Abrir menu"><i></i><i></i></button>
+  </div>
+</header>
+<nav class="drawer" id="drawer">
+  <ol>
+    <li><a href="#ideia"><span>01</span>A ideia</a></li>
+    <li><a href="#oferta"><span>01</span>A oferta completa</a></li>
+    <li><a href="#curso"><span>02</span>O curso</a></li>
+    <li><a href="#grade"><span>02</span>Grade de aulas</a></li>
+    <li><a href="#bonus"><span>03</span>Bônus</a></li>
+    <li><a href="#bumps"><span>04</span>Order bumps</a></li>
+    <li><a href="#upsell"><span>05</span>Upsell</a></li>
+    <li><a href="#produto2"><span>06</span>Produto 2</a></li>
+    <li><a href="#resumo"><span>07</span>Resumo</a></li>
+    <li><a href="#gravar"><span>08</span>Antes de gravar</a></li>
+  </ol>
+</nav>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-photo"><img src="img/jb-4.jpg" alt="Jeferson Branco de pé sobre um banco de alumínio, apontando para cima" fetchpriority="high"></div>
+  <div class="hero-copy">
+    <span class="eyebrow hero-in">Proposta de produto digital</span>
+    <h1><span class="ln"><span>Além</span></span><span class="ln"><span>da média</span></span></h1>
+    <p class="sub hero-in">IA para Arquitetura e Interiores</p>
+    <div class="meta hero-in"><i></i>com Jeferson Branco · Dezembro 2026</div>
+  </div>
+  <div class="tick"><b></b>Role</div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track">
+  <span>A máquina gera imagens.</span><span>Quem projeta histórias é você.</span><span>A máquina gera imagens.</span><span>Quem projeta histórias é você.</span>
+  <span>A máquina gera imagens.</span><span>Quem projeta histórias é você.</span><span>A máquina gera imagens.</span><span>Quem projeta histórias é você.</span>
+</div></div>
+
+<!-- 01 IDEIA -->
+<section class="sec" id="ideia">
+  <div class="wrap">
+    <span class="eyebrow rv">01 · O produto</span>
+    <h2 class="h2 rv">A ideia</h2>
+    <p class="lead rv">A IA, quando recebe um pedido genérico, devolve a mesma sala para todo mundo. O curso ensina arquitetos e designers de interiores a <b>dirigir a máquina</b> e manter a autoria do projeto.</p>
+  </div>
+  <div class="strip" id="strip">
+    <img src="img/jb-1.jpg" alt="Múltiplas exposições de Jeferson Branco em sequência, em rosa e verde, com apenas uma figura em cor natural no centro">
+    <span class="tag a">Pedido genérico</span>
+    <span class="tag b">Autoria</span>
+  </div>
+  <div class="wrap">
+    <p class="quote ideia-quote rv">“A máquina gera imagens. Quem projeta histórias é você.”</p>
+    <div class="trio">
+      <div class="card rv"><h3>Para quem</h3><p>Arquitetos e designers de interiores que já usam ou querem usar IA nos projetos.</p></div>
+      <div class="card rv"><h3>O que aprende</h3><p>Conceito, luz, lente, matéria, formato e argumento: decidir antes de gerar.</p></div>
+      <div class="card rv"><h3>O que leva</h3><p>Um projeto próprio, do conceito à apresentação final para o cliente.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 01 OFERTA -->
+<section class="sec oferta" id="oferta">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow rv">01 · O produto</span>
+      <h2 class="h2 rv">A oferta completa</h2>
+      <p class="lead rv">Cinco peças, nesta ordem. Cada uma tem um lugar e um motivo.</p>
+    </div>
+    <div class="steps" id="steps">
+      <div class="step rv"><span class="n">1</span><h3>O curso</h3><span class="w">Além da Média</span><p>9 módulos · 39 aulas</p></div>
+      <div class="step rv"><span class="n">2</span><h3>Bônus</h3><span class="w">Inclusos na compra</span><p>4 kits + 1 bônus de 48h</p></div>
+      <div class="step rv"><span class="n">3</span><h3>Order bumps</h3><span class="w">Oferecidos no checkout</span><p>2 produtos baratos</p></div>
+      <div class="step rv"><span class="n">4</span><h3>Upsell</h3><span class="w">Logo após a compra</span><p>1 oferta + 1 alternativa</p></div>
+      <div class="step rv"><span class="n">5</span><h3>Produto 2</h3><span class="w">Oferta separada, depois</span><p>Para donos de escritório</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 NUMEROS -->
+<section class="sec" id="curso">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow rv">02 · O curso</span>
+      <h2 class="h2 rv">O curso em números</h2>
+    </div>
+    <div class="stats">
+      <div class="stat rv"><b data-count="9">9</b><span>módulos</span></div>
+      <div class="stat rv"><b data-count="39">39</b><span>aulas</span></div>
+      <div class="stat rv"><b>12–15</b><span>minutos por aula</span></div>
+      <div class="stat rv"><b>~9h</b><span>de conteúdo</span></div>
+    </div>
+    <p class="journey-t rv">A JORNADA DO ALUNO</p>
+    <div class="journey" id="journey">
+      <div class="jx rv"><b>Ver</b><small>Módulos 1–3</small></div>
+      <div class="jx rv"><b>Dizer</b><small>Módulo 4</small></div>
+      <div class="jx rv"><b>Formato</b><small>Módulo 5</small></div>
+      <div class="jx rv"><b>Argumento</b><small>Módulo 6</small></div>
+      <div class="jx rv"><b>Assinatura</b><small>Módulo 7</small></div>
+      <div class="jx rv"><b>História</b><small>Módulo 8</small></div>
+    </div>
+    <p class="note rv">As 8 noites da pós viraram 8 módulos, mais as boas-vindas. Saíram as partes que só existem em sala: logística, avaliação, intervalos e a banca.</p>
+  </div>
+</section>
+
+<!-- 02 GRADE -->
+<section class="sec grade" id="grade">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow rv">02 · O curso</span>
+      <h2 class="h2 rv">Grade de aulas <small>9 módulos · 39 aulas</small></h2>
+    </div>
+    <div class="grade-grid">
+      <figure class="pin">
+        <div class="frame"><img id="pinimg" src="img/jb-3.jpg" alt="Jeferson Branco deitado de lado em estúdio branco, com o banco de alumínio apoiado na parede"></div>
+        <figcaption><b>5.3</b> A maquete de cabeça para baixo que virou igreja</figcaption>
+        <div class="cur"><em id="curnum">0</em><span id="curname">Boas-vindas</span></div>
+      </figure>
+      <div class="mods">
+        <article class="mod" data-m="0" data-name="Boas-vindas">
+          <span class="mk">Módulo 0</span><h3>Boas-vindas</h3>
+          <p class="d">Quem é o Jeferson e o projeto que o aluno vai construir.</p>
+          <ol><li><b>0.1</b>Um banheiro sem gênero, uma luminária de entulho e uma Bienal: de onde eu falo</li><li><b>0.2</b>Aqui ninguém vai decorar botão: o projeto que você vai levar daqui</li></ol>
+        </article>
+        <article class="mod" data-m="1" data-name="O pânico é velho">
+          <span class="mk">Módulo 1</span><h3>O pânico é velho</h3>
+          <p class="d">Toda nova tecnologia de imagem já assustou a profissão. O que ainda diferencia você?</p>
+          <ol><li><b>1.1</b>O primeiro render da história foi pintado em 1426</li><li><b>1.2</b>“A pintura está morta”: a frase que ninguém disse</li><li><b>1.3</b>Medíocremente incrível: quando gerar fica fácil, o que ainda diferencia você?</li><li><b>1.4</b>Três imagens que dizem quem você é</li></ol>
+        </article>
+        <article class="mod" data-m="2" data-name="Caixa preta">
+          <span class="mk">Módulo 2</span><h3>Toda caixa preta tem alguém dentro</h3>
+          <p class="d">Como a IA funciona, sem matemática, e por que pedido genérico gera sala genérica.</p>
+          <ol><li><b>2.1</b>O robô que vencia no xadrez tinha um homem escondido</li><li><b>2.2</b>A IA não guarda nenhuma imagem. Então de onde ela tira?</li><li><b>2.3</b>“Qual é a melhor IA?” é a pergunta errada</li><li><b>2.4</b>Bastidores da CASACOR: 20 imagens geradas, 3 aproveitadas</li><li><b>2.5</b>Autópsia da sala de luxo que todo mundo imagina igual</li></ol>
+        </article>
+        <article class="mod" data-m="3" data-name="Direção de arte">
+          <span class="mk">Módulo 3</span><h3>Prompt é direção de arte</h3>
+          <p class="d">Luz, lente e matéria: como transformar referência em decisão.</p>
+          <ol><li><b>3.1</b>Você mandaria três palavras para o seu marceneiro?</li><li><b>3.2</b>A anatomia do prompt: 6 camadas, 24 palavras</li><li><b>3.3</b>Pintando com luz: o que Caravaggio e Vermeer sabiam</li><li><b>3.4</b>Onde está a câmera? O enquadramento que muda tudo</li><li><b>3.5</b>Fosco, brilho e pátina: a mesma sala em cinco vozes</li></ol>
+        </article>
+        <article class="mod" data-m="4" data-name="Três palavras">
+          <span class="mk">Módulo 4</span><h3>Três palavras antes do prompt</h3>
+          <p class="d">O conceito nasce antes da ferramenta.</p>
+          <ol><li><b>4.1</b>A imagem forte é sempre a terceira da fila</li><li><b>4.2</b>Pântano, entulho e sopro: três projetos que nasceram de uma frase</li><li><b>4.3</b>Vinte fotos com regra: ler o lugar antes de desenhar</li><li><b>4.4</b>Notebook fechado: o seu manifesto numa folha A4</li><li><b>4.5</b>Escolher uma e recusar três: o moodboard que tem tese</li></ol>
+        </article>
+        <article class="mod" data-m="5" data-name="Três formatos">
+          <span class="mk">Módulo 5</span><h3>Um espaço, três formatos</h3>
+          <p class="d">Quando usar imagem, vídeo ou 3D, e o que cada um vende.</p>
+          <ol><li><b>5.1</b>Cabe? Como fica? O que é? Cada software responde a uma pergunta</li><li><b>5.2</b>Uma foto vira objeto 3D em minutos. E o que o atalho esconde</li><li><b>5.3</b>A maquete de cabeça para baixo que virou igreja</li><li><b>5.4</b>O cliente dentro do projeto e os 50 conflitos que custam uma obra</li><li><b>5.5</b>Do render ao filme: os bastidores da Dinamize</li><li><b>5.6</b>Laboratório: imagem vende atmosfera, vídeo vende experiência, 3D vende decisão</li></ol>
+        </article>
+        <article class="mod" data-m="6" data-name="Se justifica">
+          <span class="mk">Módulo 6</span><h3>O projeto que se justifica</h3>
+          <p class="d">Dados e a história da matéria como argumento para o cliente.</p>
+          <ol><li><b>6.1</b>Quanto vale uma rede de pesca abandonada?</li><li><b>6.2</b>Que horas bate sol no seu quarto?</li><li><b>6.3</b>Matéria com biografia vende mais</li><li><b>6.4</b>Do relatório técnico à frase que o cliente entende</li></ol>
+        </article>
+        <article class="mod" data-m="7" data-name="Quem assina">
+          <span class="mk">Módulo 7</span><h3>Quem assina</h3>
+          <p class="d">Autoria, direitos, privacidade e as regras do seu escritório.</p>
+          <ol><li><b>7.1</b>Van Gogh copiou e assinou. E você?</li><li><b>7.2</b>A IA fez. Quem é o autor?</li><li><b>7.3</b>Viés, acesso e o que nunca deve subir numa IA</li><li><b>7.4</b>O julgamento do Estúdio Réplica</li><li><b>7.5</b>As regras do seu escritório: a carta de uso de IA</li></ol>
+        </article>
+        <article class="mod" data-m="8" data-name="Projetar histórias">
+          <span class="mk">Módulo 8</span><h3>Projetar histórias</h3>
+          <p class="d">Montar, apresentar e revisar o projeto final.</p>
+          <ol><li><b>8.1</b>A imagem final: montar e apresentar o seu ensaio</li><li><b>8.2</b>Crítica comentada: a régua para revisar o seu próprio projeto</li><li><b>8.3</b>Para onde a ferramenta vai, e por que nenhuma máquina teve avó</li></ol>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 BONUS -->
+<section class="sec" id="bonus">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow rv">03 · Bônus</span>
+      <h2 class="h2 rv">Bônus</h2>
+      <p class="lead rv">Os quatro primeiros já existem nos kits das aulas. Custo de produção quase zero, valor alto para o aluno.</p>
+    </div>
+    <div class="bonus4">
+      <div class="card rv"><span class="k">Bônus 1</span><h3>Anatomia do Prompt</h3><p>Guia das 6 camadas, glossário de 24 termos de luz, lente e matéria e o mapa das 6 famílias de ferramentas.</p></div>
+      <div class="card rv"><span class="k">Bônus 2</span><h3>Biblioteca de Prompts</h3><p>Prompts prontos para copiar e adaptar: atmosfera, vídeo, imagem final e tradutor de relatório técnico.</p></div>
+      <div class="card rv"><span class="k">Bônus 3</span><h3>Kit Manifesto</h3><p>Template A4 (3 palavras e 4 pilares), 8 perguntas para ler o território e checklist antes de gerar.</p></div>
+      <div class="card rv"><span class="k">Bônus 4</span><h3>Carta de Uso de IA</h3><p>Modelo pronto de regras para o escritório, com checklist de privacidade.</p></div>
+    </div>
+    <div class="b48 rv">
+      <div class="h">48H</div>
+      <div>
+        <span class="k">Bônus das primeiras 48h</span>
+        <h3>Nove Gestos de Marcenaria</h3>
+        <p>Caderno visual com junta recuada, friso, borda aparente, recorte e mais. Não é sobre IA, então não mistura com o curso. Mas é muito desejado por quem faz interiores e cria urgência real na abertura.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 BUMPS -->
+<section class="sec" id="bumps" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow rv">04 · Order bumps</span>
+      <h2 class="h2 rv">Order bumps</h2>
+      <p class="lead rv">Ofertas de um clique no checkout. Preço baixo, até cerca de 20% do valor do curso.</p>
+    </div>
+    <div class="duo">
+      <div class="card big rv"><span class="k">Bump 1</span><h3>Workflow de Render JBarq</h3><p style="margin-top:16px">PDF com o fluxo real do escritório, da vista do SketchUp à conferência final, com os prompts usados, uma cena original, um render aprovado e um descartado comentados.</p><p class="why"><b>Por quê:</b> é a continuação direta do curso. O aluno aprende a dirigir a imagem e já leva o fluxo para o próximo render.</p></div>
+      <div class="card big rv"><span class="k">Bump 2</span><h3>Storytelling de Bolso</h3><p style="margin-top:16px">Aula de 30 a 40 minutos sobre os primeiros cinco minutos de uma apresentação, com roteiro editável e duas aberturas comentadas.</p><p class="why"><b>Por quê:</b> é curto, barato de produzir e conversa com o Módulo 8, sobre apresentar o projeto.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 UPSELL -->
+<section class="sec" id="upsell" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow rv">05 · Upsell</span>
+      <h2 class="h2 rv">Upsell</h2>
+      <p class="lead rv">Oferecido logo depois da compra, para quem quer ir além do método.</p>
+    </div>
+    <div class="duo">
+      <div class="card big dark rv"><span class="k">Oferta principal</span><h3>Projetar Histórias: do território à apresentação</h3><p style="margin-top:16px">Um projeto real do escritório comentado do começo ao fim (Pavilhão de SC ou Desvio Rubro): mapa de referências, estrutura editável de apresentação e exercício.</p><p class="why"><b>Por quê:</b> o curso ensina o método, e aqui o aluno vê o método aplicado num projeto inteiro. É o próximo passo natural.</p></div>
+      <div class="card big rv"><span class="k">Se recusar</span><h3>Versão enxuta</h3><p style="margin-top:16px">Só a estrutura editável de apresentação e o exercício, sem o caso comentado completo. Preço menor.</p><p class="why"><b>Por quê:</b> recupera parte de quem disse não à oferta principal.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 PRODUTO 2 -->
+<section class="sec p2" id="produto2">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow rv">06 · Próximos produtos</span>
+      <h2 class="h2 rv">Produto 2: Escritório sob controle</h2>
+      <p class="lead rv">Oferta separada, lançada depois para a base de alunos. O público é outro: o dono de escritório.</p>
+    </div>
+    <div class="bonus4">
+      <div class="card rv"><h3>Manual de Operação</h3><p>Do briefing à entrega: pastas, versões, aprovações, onboarding, com projeto demonstrativo.</p></div>
+      <div class="card rv"><h3>Projeto sob Controle</h3><p>Planilha de prazo, etapas, parcelas, horas previstas x realizadas e margem.</p></div>
+      <div class="card rv"><h3>Como passo o projeto para a equipe</h3><p>Briefing comentado, modelo em branco e checklist de revisão.</p></div>
+      <div class="card rv"><h3>A Semana do Escritório</h3><p>Pautas de alinhamento, ata, ficha de feedback e fechamento da semana.</p></div>
+    </div>
+    <p class="after rv"><b>Depois:</b> Modelar o Encontro (oficina de SketchUp) entra como Produto 3, quando sair da fase de teste no escritório.</p>
+  </div>
+</section>
+
+<!-- 07 RESUMO -->
+<section class="sec" id="resumo">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow rv">07 · Resumo</span>
+      <h2 class="h2 rv">Onde cada ideia entra</h2>
+    </div>
+    <table class="tbl rv">
+      <thead><tr><th>Ideia</th><th>Lugar na oferta</th><th>Motivo</th></tr></thead>
+      <tbody>
+        <tr><td>Workflow de Render</td><td>Order bump 1</td><td>Continuação direta do curso. Compra por impulso.</td></tr>
+        <tr><td>Storytelling de Bolso</td><td>Order bump 2</td><td>Curto e ligado ao Módulo 8.</td></tr>
+        <tr><td>Nove Gestos de Marcenaria</td><td>Bônus das 48h</td><td>Muito desejado e cria urgência.</td></tr>
+        <tr><td>Projetar Histórias (caso completo)</td><td>Upsell</td><td>Mostra o método num projeto inteiro.</td></tr>
+        <tr><td>Manual de Operação</td><td>Produto 2</td><td>Público diferente: dono de escritório.</td></tr>
+        <tr><td>Projeto sob Controle</td><td>Produto 2</td><td>Mesmo público do Manual.</td></tr>
+        <tr><td>Como passo o projeto para a equipe</td><td>Dentro do Produto 2</td><td>Não vende sozinho.</td></tr>
+        <tr><td>A Semana do Escritório</td><td>Dentro do Produto 2</td><td>Não vende sozinho.</td></tr>
+        <tr><td>Modelar o Encontro</td><td>Produto 3, futuro</td><td>Ainda em teste no escritório.</td></tr>
+      </tbody>
+    </table>
+    <div class="warn rv"><i>!</i><p>Não juntar o Workflow com o Manual: um é compra rápida e barata, o outro é decisão de dono de escritório. Juntos, o bump fica caro e vende menos.</p></div>
+  </div>
+</section>
+
+<!-- 08 ANTES DE GRAVAR -->
+<section class="sec" id="gravar" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow rv">08 · Próximos passos</span>
+      <h2 class="h2 rv">Antes de gravar</h2>
+    </div>
+    <div class="trio3">
+      <div class="card rv"><h3>Gravar do zero</h3><p>Não está nos slides atuais:</p><ul><li>Caso Estúdio Réplica</li><li>Viés e acesso</li><li>Crítica comentada</li><li>Casos Kúara e Ânima (Módulo 4)</li><li>A quinta voz (Módulo 3)</li></ul></div>
+      <div class="card rv"><h3>Confirmar direitos</h3><ul><li>Material criado para a pós da FAU Mackenzie</li><li>Filme entregue à Dinamize</li><li>Obras de terceiros usadas nos slides</li></ul></div>
+      <div class="card rv"><h3>Gravar separado</h3><p>Aulas que envelhecem rápido e vão precisar ser trocadas:</p><ul><li>Ferramentas: 2.3, 2.4 e 5.6</li><li>Lei e direitos autorais: 7.2</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSE -->
+<section class="close">
+  <div class="ph"><img id="closeimg" src="img/jb-2.jpg" alt="Jeferson Branco sentado no chão do estúdio, abraçando um banco de alumínio e olhando para cima"></div>
+  <div class="tx">
+    <h2 class="rv">A máquina gera imagens.<span>Quem projeta histórias é você.</span></h2>
+    <div class="sig rv"><i></i>Além da Média · com Jeferson Branco</div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>Além da Média · Proposta de produto</span><span>Dezembro 2026</span></div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  var nav=document.getElementById('nav'),prog=document.getElementById('progress'),burger=document.getElementById('burger'),drawer=document.getElementById('drawer');
+  burger.addEventListener('click',function(){document.body.classList.toggle('menu-open')});
+  drawer.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('menu-open')})});
+  function onScroll(){var y=window.scrollY,h=document.documentElement.scrollHeight-innerHeight;nav.classList.toggle('solid',y>40);prog.style.transform='scaleX('+(h>0?y/h:0)+')'}
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  // active nav
+  var links=[].slice.call(document.querySelectorAll('.nav ul a'));
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(l){l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-45% 0px -50% 0px'});
+  links.forEach(function(l){var s=document.querySelector(l.getAttribute('href'));if(s)io.observe(s)});
+
+  // current module on pinned photo
+  var cn=document.getElementById('curnum'),cname=document.getElementById('curname');
+  var mio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){cn.textContent=e.target.dataset.m;cname.textContent=e.target.dataset.name}})},{rootMargin:'-40% 0px -55% 0px'});
+  document.querySelectorAll('.mod').forEach(function(m){mio.observe(m)});
+
+  if(!window.gsap||!window.ScrollTrigger||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  document.documentElement.classList.add('js');
+  gsap.registerPlugin(ScrollTrigger);
+
+  if(window.Lenis){
+    var lenis=new Lenis({lerp:.1});
+    lenis.on('scroll',ScrollTrigger.update);
+    gsap.ticker.add(function(t){lenis.raf(t*1000)});gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(ev){var t=document.querySelector(a.getAttribute('href'));if(t){ev.preventDefault();lenis.scrollTo(t,{offset:a.getAttribute('href')==='#top'?0:-40})}})});
+  }
+
+  // hero intro
+  var tl=gsap.timeline({defaults:{ease:'expo.out'}});
+  tl.to('.hero h1 .ln span',{y:0,duration:1.4,stagger:.12,delay:.15})
+    .from('.hero-in',{opacity:0,y:20,duration:1,stagger:.1},'-=1')
+    .from('.hero-photo img',{opacity:0,scale:1.06,duration:1.8},0);
+  gsap.to('.hero-photo img',{yPercent:8,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('.hero h1',{yPercent:-18,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+
+  // reveals
+  gsap.utils.toArray('.rv').forEach(function(el){
+    gsap.to(el,{opacity:1,y:0,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 88%'},delay:(el.parentElement.children.length>2?([].indexOf.call(el.parentElement.children,el)%5)*.07:0)});
+  });
+
+  // strip: horizontal drift through the copies
+  gsap.fromTo('#strip img',{xPercent:-3},{xPercent:3,ease:'none',scrollTrigger:{trigger:'#strip',start:'top bottom',end:'bottom top',scrub:true}});
+  gsap.from('#strip',{clipPath:'inset(12% 8% 12% 8%)',ease:'none',scrollTrigger:{trigger:'#strip',start:'top 95%',end:'top 35%',scrub:true}});
+
+  // steps light up in sequence
+  ScrollTrigger.create({trigger:'#steps',start:'top 70%',onEnter:function(){document.querySelectorAll('.step').forEach(function(s,i){setTimeout(function(){s.classList.add('lit')},i*220)})}});
+  // journey
+  ScrollTrigger.create({trigger:'#journey',start:'top 75%',onEnter:function(){document.querySelectorAll('.jx').forEach(function(s,i){setTimeout(function(){s.classList.add('on');setTimeout(function(){if(i<5)s.classList.remove('on')},420)},i*260)})}});
+
+  // counters
+  document.querySelectorAll('[data-count]').forEach(function(el){var n=+el.dataset.count,o={v:0};
+    ScrollTrigger.create({trigger:el,start:'top 85%',once:true,onEnter:function(){gsap.to(o,{v:n,duration:1.6,ease:'power3.out',onUpdate:function(){el.textContent=Math.round(o.v)}})}})});
+
+  // pinned photo gentle tilt
+  gsap.fromTo('#pinimg',{scale:1.12,rotate:-2},{scale:1,rotate:0,ease:'none',scrollTrigger:{trigger:'.grade-grid',start:'top bottom',end:'bottom bottom',scrub:true}});
+  // close photo
+  gsap.fromTo('#closeimg',{scale:1.12,yPercent:-4},{scale:1,yPercent:4,ease:'none',scrollTrigger:{trigger:'.close',start:'top bottom',end:'bottom top',scrub:true}});
+})();
+</script>
+</body>
+</html>
